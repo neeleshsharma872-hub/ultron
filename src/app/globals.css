@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --background: #040407;
+  --foreground: #f2f4f8;
+  --ultron-red: #ff3046;
+  --ultron-cyan: #00e5ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: #040407;
+  color: #f2f4f8;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle futuristic HUD grid */
+.ultron-grid-bg {
+  background-color: #040407;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(255, 48, 70, 0.14), transparent 55%),
+    radial-gradient(circle at 50% 80%, rgba(0, 229, 255, 0.06), transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes coreBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 35px rgba(255, 48, 70, 0.55),
+      0 0 80px rgba(255, 48, 70, 0.25),
+      inset 0 0 28px rgba(255, 160, 170, 0.45);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 0 50px rgba(255, 48, 70, 0.78),
+      0 0 110px rgba(0, 229, 255, 0.22),
+      inset 0 0 36px rgba(255, 180, 190, 0.6);
+  }
+}
+
+@keyframes coreListen {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 45px rgba(255, 48, 70, 0.85),
+      0 0 110px rgba(255, 48, 70, 0.45),
+      inset 0 0 32px rgba(255, 200, 205, 0.7);
+  }
+  50% {
+    transform: scale(1.13);
+    box-shadow:
+      0 0 70px rgba(255, 48, 70, 1),
+      0 0 140px rgba(0, 229, 255, 0.35),
+      inset 0 0 48px rgba(255, 230, 235, 0.9);
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 12s linear infinite;
+}
+
+.animate-spin-fast {
+  animation: spinSlow 2.6s linear infinite;
+}
+
+.animate-core-breathe {
+  animation: coreBreathe 3.2s ease-in-out infinite;
+}
+
+.animate-core-listen {
+  animation: coreListen 0.9s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: rippleExpand 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 48, 70, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 48, 70, 0.65);
+}
